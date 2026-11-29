@@ -84,8 +84,8 @@ There are two common ways to start. Choose the one that matches how you plan to 
 After creating the repository, clone **your own repository** to your computer:
 
 ```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
+git clone https://github.com/<ananthanindiya-debug>/<trash-detection-yolo26>.git
+cd <trash-detection-yolo26>
 ```
 
 Replace the placeholders with your GitHub username and repository name. You can also edit files directly in the GitHub web interface, but a local clone is more convenient for development.
@@ -95,7 +95,7 @@ Replace the placeholders with your GitHub username and repository name. You can 
 The application expects the default model at this path:
 
 ```text
-models/yolo26n.onnx
+models/best(1).onnx
 ```
 
 Create the `models/` directory if it does not exist, then place the model inside it.
@@ -105,19 +105,19 @@ Create the `models/` directory if it does not exist, then place the model inside
 The link points to a community-hosted copy, not a download hosted on the official Ultralytics domain. Check its source and checksum before using or redistributing it. The SHA-256 value published for this mirror is:
 
 ```text
-00e2d1062178fca312fee35cf5fc9b9c783b3e5c9675d48b84929f69ee391807
+2bb2bf216f59c79a6f1ef9fa9a8f671ecfe0608f6a427b0186309d09101cf319
 ```
 
 Verify the downloaded file if you use this mirror:
 
 ```bash
-sha256sum models/yolo26n.onnx
+sha256sum models/best(1).onnx
 ```
 
 On Windows PowerShell or Command Prompt:
 
 ```powershell
-certutil -hashfile models/yolo26n.onnx SHA256
+certutil -hashfile models/best(1).onnx SHA256
 ```
 
 The expected filename is **`yolo26n.onnx`**. The `n` means *nano*, the lightweight model size. Ultralytics also provides `s`, `m`, `l`, and `x` model sizes. A different size or task variant may need more memory and can have different performance characteristics.
@@ -178,8 +178,8 @@ The repository already includes this workflow:
 
 Follow these steps in **your own repository**:
 
-1. Make sure `models/yolo26n.onnx` is present and the project files are committed.
-2. Push your changes to the `main` branch.
+1. Make sure `models/best(1).onnx` is present and the project files are committed.
+2. Push your changes to the `pengembangan-deteksi-sampah-yolo26` branch.
 3. Open **Settings → Pages**.
 4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 5. Open the **Actions** tab and check the **Deploy static site to GitHub Pages** workflow.
@@ -188,7 +188,7 @@ Follow these steps in **your own repository**:
 Your site URL will usually look like this:
 
 ```text
-https://<your-username>.github.io/<your-repository>/
+https://<ananthanindiya-debug>.github.io/<trash-detection-yolo26>/
 ```
 
 This is a static website. You do not need to configure a Python, Node.js, or other application server for deployment. The GitHub Actions workflow uploads the repository files as a Pages artifact and deploys them.
@@ -218,7 +218,7 @@ The main settings are near the top of `app.js`:
 
 ```js
 const CONFIG = Object.freeze({
-  defaultModelPath: "models/yolo26n.onnx",
+  defaultModelPath: "models/best(1).onnx",
   defaultConfidence: 0.25,
   annotation: {
     lineWidth: 3,
@@ -249,13 +249,13 @@ You can also load a different ONNX file from the interface. That file is used fo
 - The app does not send camera frames or selected images to an application backend. Inference runs in the browser. The browser still downloads the model and third-party runtime assets from the configured repository/CDN sources.
 - The `@ultralytics/yolo` package is imported from `esm.sh`. The ONNX Runtime Web assets are also fetched on first use and may be cached by the browser. An internet connection is therefore needed unless you configure and self-host all required assets.
 - Host the ONNX file in this repository or another CORS-enabled location. GitHub release asset URLs do not provide the CORS headers needed for browser-side model loading.
-- Keep the model path relative (for example, `models/yolo26n.onnx`). This works for GitHub Pages project sites that live below `/<repository>/`.
+- Keep the model path relative (for example, `models/best(1).onnx`). This works for GitHub Pages project sites that live below `/<repository>/`.
 
 ## Troubleshooting
 
 | Problem | Things to check |
 |---|---|
-| Model cannot be loaded / `404` | Confirm the file is named `yolo26n.onnx`, is inside `models/`, and has been pushed to GitHub. Check capitalization: paths are case-sensitive on GitHub Pages. |
+| Model cannot be loaded / `404` | Confirm the file is named `best(1).onnx`, is inside `models/`, and has been pushed to GitHub. Check capitalization: paths are case-sensitive on GitHub Pages. |
 | The model loads locally but not on Pages | Check that `defaultModelPath` is relative and that the model file is included in the deployed repository. |
 | Browser says camera access is unavailable | Open the site over HTTPS or `localhost`, allow camera permission, and check that another app is not using the camera. |
 | WebGPU is unavailable | This can be normal on some browsers/devices. Automatic mode should use the CPU/WASM fallback; performance may be lower. |
@@ -358,8 +358,8 @@ Ada dua cara umum untuk memulai. Pilih sesuai kebutuhan pengerjaan:
 Setelah repository dibuat, clone **repository milik Anda sendiri** ke komputer:
 
 ```bash
-git clone https://github.com/<username-anda>/<nama-repository>.git
-cd <nama-repository>
+git clone https://github.com/<ananthanindiya-debug>/<trash-detection>.git
+cd <trash-detection>
 ```
 
 Ganti placeholder dengan username GitHub dan nama repository Anda. Anda juga dapat mengedit file langsung melalui antarmuka web GitHub, tetapi clone lokal biasanya lebih nyaman untuk pengembangan.
@@ -369,7 +369,7 @@ Ganti placeholder dengan username GitHub dan nama repository Anda. Anda juga dap
 Aplikasi mengharapkan model default berada pada lokasi berikut:
 
 ```text
-models/yolo26n.onnx
+models/best(1).onnx
 ```
 
 Buat folder `models/` jika belum tersedia, lalu letakkan file model di dalamnya.
@@ -385,13 +385,13 @@ Tautan tersebut mengarah ke salinan yang di-host oleh komunitas, bukan file yang
 Verifikasi file yang diunduh jika Anda menggunakan mirror tersebut:
 
 ```bash
-sha256sum models/yolo26n.onnx
+sha256sum models/best(1).onnx
 ```
 
 Di Windows PowerShell atau Command Prompt:
 
 ```powershell
-certutil -hashfile models/yolo26n.onnx SHA256
+certutil -hashfile "best (1).onnx" SHA256
 ```
 
 Nama file yang diharapkan adalah **`yolo26n.onnx`**. Huruf `n` berarti *nano*, yaitu ukuran model yang ringan. Ultralytics juga menyediakan ukuran `s`, `m`, `l`, dan `x`. Ukuran atau varian task lain mungkin membutuhkan memori lebih besar dan memiliki karakteristik performa yang berbeda.
@@ -412,7 +412,7 @@ Ekspor checkpoint:
 ```python
 from ultralytics import YOLO
 
-model = YOLO("yolo26n.pt")
+model = YOLO("yolo26m.pt")
 model.export(format="onnx")
 ```
 
@@ -529,7 +529,7 @@ Anda juga dapat memuat file ONNX lain melalui antarmuka. File tersebut hanya dig
 
 | Masalah | Hal yang perlu diperiksa |
 |---|---|
-| Model gagal dimuat / `404` | Pastikan nama file `yolo26n.onnx`, berada di dalam folder `models/`, dan sudah di-push ke GitHub. Perhatikan huruf besar/kecil karena path GitHub Pages bersifat case-sensitive. |
+| Model gagal dimuat / `404` | Pastikan nama file `best(1).onnx`, berada di dalam folder `models/`, dan sudah di-push ke GitHub. Perhatikan huruf besar/kecil karena path GitHub Pages bersifat case-sensitive. |
 | Model berhasil dimuat lokal tetapi gagal di Pages | Pastikan `defaultModelPath` bersifat relatif dan file model ikut masuk ke repository yang di-deploy. |
 | Browser menyatakan kamera tidak tersedia | Buka situs menggunakan HTTPS atau `localhost`, izinkan akses kamera, dan periksa apakah kamera sedang dipakai aplikasi lain. |
 | WebGPU tidak tersedia | Ini normal pada beberapa browser/perangkat. Mode otomatis seharusnya menggunakan fallback CPU/WASM; performanya mungkin lebih rendah. |
