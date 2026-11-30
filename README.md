@@ -6,7 +6,7 @@ dalam dua kategori, yaitu kosong dan penuh.**
 **Teknologi utama:** Artificial Intelligence (AI) · Computer Vision ·
 Object Detection · YOLO26 · ONNX
 
-[🇮🇩 Bahasa Indonesia](#bahasa-indonesia) \| [🇬🇧 English](#english)
+[🇮🇩 Bahasa Indonesia | 🇬🇧 English](#bahasa-indonesia) \| [🇬🇧 English](#english)
 
 ------------------------------------------------------------------------
 
