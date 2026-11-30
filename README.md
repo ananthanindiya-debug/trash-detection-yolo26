@@ -1,412 +1,344 @@
+<div align="center">
+
 Sistem Deteksi Kondisi Tempat Sampah Menggunakan YOLO26
 
-A browser-based object detection system to identify empty and full trash bins using YOLO26.
+A browser-based AI project for detecting whether a trash bin is empty or full using YOLO26.
+
+<p>
+<img alt="YOLO26" src="https://img.shields.io/badge/YOLO26-Object%20Detection-111827?style=flat-square">
+<img alt="ONNX" src="https://img.shields.io/badge/Model-ONNX-00599C?style=flat-square">
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=111827">
+<img alt="Google Colab" src="https://img.shields.io/badge/Training-Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white">
+<img alt="Roboflow" src="https://img.shields.io/badge/Dataset-Roboflow-6700F5?style=flat-square">
+<img alt="GitHub Pages" src="https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white">
+</p>
+
+<p><em>Artificial Intelligence · Computer Vision · Object Detection · YOLO26</em></p>
+
+</div>
 
 <p align="center">
-  <img alt="YOLO26" src="https://img.shields.io/badge/YOLO26-Object%20Detection-7C3AED?style=flat-square">
-  <img alt="ONNX" src="https://img.shields.io/badge/Model-ONNX-00599C?style=flat-square">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square">
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?style=flat-square">
-</p><p align="center"><em>Computer Vision · Object Detection · Artificial Intelligence · Responsive Website</em></p>"🇮🇩 Bahasa Indonesia" (#bahasa-indonesia) | "🇬🇧 English" (#english)
-
----
+<a href="#english"><img alt="Read in English" src="https://img.shields.io/badge/READ-ENGLISH-2563EB?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+<a href="#bahasa-indonesia"><img alt="Baca dalam Bahasa Indonesia" src="https://img.shields.io/badge/BACA-BAHASA%20INDONESIA-DC2626?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+</p>
 
 <a id="bahasa-indonesia"></a>
 
 🇮🇩 Bahasa Indonesia
-
----
-
 Apa itu Sistem Deteksi Kondisi Tempat Sampah?
 
-Sistem Deteksi Kondisi Tempat Sampah merupakan proyek berbasis Artificial Intelligence (AI) dan Computer Vision yang dikembangkan untuk mendeteksi kondisi tempat sampah menggunakan algoritma YOLO26.
+Sistem Deteksi Kondisi Tempat Sampah merupakan proyek berbasis Artificial Intelligence (AI) dan Computer Vision yang dikembangkan untuk mengenali kondisi tempat sampah menggunakan algoritma YOLO26.
 
-Proyek ini bertujuan untuk mengenali dua kategori kondisi tempat sampah, yaitu kosong dan penuh. Sistem menggunakan teknologi object detection untuk menemukan dan mengidentifikasi objek tempat sampah pada gambar atau melalui kamera.
+Sistem ini dirancang untuk mendeteksi dua kondisi tempat sampah, yaitu kosong dan penuh. Dengan teknologi object detection, sistem dapat mengenali objek pada gambar dan menampilkan hasil deteksi berupa kotak pembatas (bounding box), nama kelas, serta nilai confidence.
 
-Model AI dilatih menggunakan dataset yang dikumpulkan dan dianotasi melalui Roboflow. Proses training dilakukan menggunakan Google Colab, kemudian model diekspor ke format ONNX agar dapat digunakan pada website.
+Proyek ini dibuat sebagai penerapan teknologi kecerdasan buatan untuk membantu mengenali kondisi tempat sampah secara otomatis.
 
-Proses inferensi dilakukan langsung di browser pengguna tanpa memerlukan server inferensi khusus.
-
----
-
+Tujuan Proyek
+Mengembangkan sistem deteksi kondisi tempat sampah menggunakan YOLO26.
+Mengenali dua kategori objek, yaitu tempat sampah kosong dan penuh.
+Menerapkan proses pengolahan dataset, anotasi, dan pelatihan model AI.
+Mengimplementasikan model hasil training ke dalam website berbasis browser.
 Fitur Utama
+Fitur	Deskripsi
+Deteksi objek otomatis	Mengenali kondisi tempat sampah kosong dan penuh
+Pengujian gambar	Memilih gambar dari perangkat untuk dilakukan deteksi
+Bounding box	Menampilkan kotak pada objek yang berhasil dikenali
+Label kelas	Menampilkan nama kelas hasil deteksi
+Confidence score	Menampilkan nilai keyakinan dari hasil prediksi
+Model ONNX	Menggunakan model hasil training yang telah diekspor ke format ONNX
+Antarmuka responsif	Tampilan dapat digunakan melalui komputer maupun perangkat seluler
+Browser inference	Menjalankan proses deteksi langsung melalui browser
+Kategori Deteksi
 
-* Deteksi Kondisi Tempat Sampah: Mengenali dua kategori, yaitu tempat sampah kosong dan tempat sampah penuh.
-* Pemuatan Model ONNX: Memuat model AI menggunakan file "best(1).onnx".
-* Pengujian Melalui Kamera: Menjalankan deteksi menggunakan webcam atau kamera perangkat yang didukung.
-* Pengujian Gambar: Mengunggah gambar tempat sampah dari perangkat untuk diperiksa.
-* Kotak Deteksi: Menampilkan bounding box pada objek yang berhasil terdeteksi.
-* Label Kelas: Menampilkan nama kelas hasil deteksi, yaitu kosong atau penuh.
-* Confidence Score: Menampilkan nilai keyakinan model terhadap hasil deteksi.
-* Pengaturan Confidence Threshold: Mengatur batas minimum nilai confidence untuk menampilkan hasil deteksi.
-* Panel Hasil Deteksi: Menampilkan informasi objek yang berhasil dikenali.
-* Indikator Performa: Menampilkan informasi waktu inferensi dan FPS sesuai kemampuan aplikasi dan perangkat.
-* Antarmuka Responsif: Tampilan dapat menyesuaikan ukuran layar komputer maupun perangkat seluler.
+Sistem menggunakan dua kelas utama:
 
----
-
+Kelas	Keterangan
+kosong	Tempat sampah dalam kondisi kosong atau belum terisi sampah
+penuh	Tempat sampah dalam kondisi penuh atau terisi banyak sampah
 Teknologi yang Digunakan
+Teknologi	Peran dalam proyek
+YOLO26	Algoritma object detection untuk mengenali kondisi tempat sampah
+Roboflow	Mengelola dataset, melakukan anotasi, preprocessing, dan pembagian dataset
+Google Colab	Menjalankan proses training dan evaluasi model
+Python	Bahasa pemrograman untuk proses training model
+ONNX	Format model untuk digunakan pada aplikasi browser
+HTML	Membuat struktur halaman website
+CSS	Mengatur tampilan dan desain website
+JavaScript	Mengatur interaksi dan proses deteksi pada browser
+GitHub Pages	Mempublikasikan website secara online
+Dataset dan Anotasi
 
-Teknologi| Peran dalam proyek
-"Ultralytics YOLO26" (https://docs.ultralytics.com/models/yolo26/)| Model object detection untuk mengenali kondisi tempat sampah
-"Roboflow" (https://roboflow.com/)| Pengelolaan dataset, anotasi, dan preprocessing gambar
-"Google Colab" (https://colab.research.google.com/)| Lingkungan untuk proses training model
-"ONNX" (https://onnx.ai/)| Format model agar dapat digunakan pada browser
-""@ultralytics/yolo"" (https://github.com/ultralytics/inference/tree/main/web)| Library browser untuk memuat model dan menjalankan inferensi
-WebGPU| Akselerasi inferensi jika didukung perangkat dan browser
-WebAssembly (WASM) / CPU| Jalur alternatif untuk menjalankan inferensi
-HTML, CSS, JavaScript| Struktur, tampilan, dan interaksi website
-GitHub Pages + GitHub Actions| Hosting website dan deployment
+Dataset digunakan sebagai bahan pembelajaran model agar dapat mengenali kondisi tempat sampah.
 
----
+Dataset terdiri dari dua kelas, yaitu kosong dan penuh. Gambar yang digunakan melalui proses anotasi untuk memberikan label pada objek yang akan dikenali oleh model.
+
+Pengelolaan dataset dilakukan menggunakan Roboflow.
+
+Tahapan pengolahan dataset
+Pengumpulan gambar: Mengumpulkan gambar tempat sampah kosong dan penuh.
+Anotasi: Memberikan bounding box dan label pada objek.
+Preprocessing: Melakukan Auto-Orient dan mengubah ukuran gambar menjadi 512 × 512 piksel.
+Pembagian dataset: Membagi dataset menjadi training, validation, dan testing.
+Pembagian dataset
+Dataset	Persentase	Fungsi
+Training	70%	Data untuk melatih model
+Validation	20%	Data untuk memantau proses pembelajaran model
+Testing	10%	Data untuk menguji hasil model
+Proses Training Model
+
+Proses pelatihan model dilakukan menggunakan Google Colab dengan memanfaatkan YOLO26 Medium.
+
+Pengaturan training
+Parameter	Nilai
+Model weights	yolo26m.pt
+Epochs	25
+Batch size	32
+Image size	640 × 640
+Project name	trash-detection
+Model hasil training	best.pt
+Format ekspor	ONNX
+Nama file model website	best(1).onnx
+
+Setelah proses training selesai, model terbaik disimpan dan diekspor ke format ONNX agar dapat digunakan pada website.
+
+Evaluasi Model AI
+
+Evaluasi dilakukan untuk mengetahui kemampuan model dalam mendeteksi objek berdasarkan beberapa metrik, yaitu Precision, Recall, mAP50, dan mAP50-95.
+
+Hasil evaluasi keseluruhan
+Metrik	Hasil
+Precision	0.928
+Recall	0.903
+mAP50	0.946
+mAP50-95	0.681
+Hasil evaluasi setiap kelas
+Kelas	Images	Instances	Precision	Recall	mAP50	mAP50-95
+Kosong	71	97	0.921	0.856	0.921	0.686
+Penuh	88	101	0.922	0.950	0.972	0.680
+Pengertian metrik evaluasi
+Metrik	Pengertian
+Precision	Mengukur ketepatan hasil prediksi objek yang diberikan oleh model
+Recall	Mengukur kemampuan model menemukan objek yang sebenarnya ada
+mAP50	Mengukur rata-rata ketepatan deteksi dengan nilai IoU 50%
+mAP50-95	Mengukur rata-rata ketepatan deteksi pada rentang IoU 50% sampai 95%
+
+Hasil evaluasi menunjukkan bahwa model dapat mengenali kedua kelas dengan nilai performa yang berbeda pada setiap metrik. Nilai tersebut merupakan hasil pengujian model pada dataset evaluasi.
+
+Implementasi Website
+
+Model yang telah dilatih kemudian diintegrasikan ke dalam website menggunakan HTML, CSS, dan JavaScript.
+
+Model ONNX ditempatkan pada folder models/ dan dipanggil melalui konfigurasi aplikasi.
+
+Lokasi model:
+
+text
+models/best(1).onnx
+
+
+Website digunakan sebagai media untuk mencoba hasil deteksi model melalui gambar yang dipilih pengguna.
 
 Struktur Proyek
-
+text
 .
 ├── .github/
 │   └── workflows/
 │       └── pages.yml       # Workflow deployment GitHub Pages
 ├── models/
-│   └── best(1).onnx        # Model YOLO26 hasil training
-├── app.js                  # Pemuatan model dan proses deteksi
+│   └── best(1).onnx        # Model hasil training YOLO26
+├── app.js                  # Logika pemuatan model dan deteksi
 ├── index.html              # Struktur halaman website
 ├── style.css               # Tampilan dan desain website
-├── LICENSE                 # Lisensi proyek
 └── README.md               # Dokumentasi proyek
 
-Model ONNX yang digunakan pada website berada di lokasi:
+Cara Menggunakan Website
+Buka website melalui browser jika sudah berhasil dipublikasikan.
+Tunggu hingga model ONNX selesai dimuat.
+Pilih gambar tempat sampah dari perangkat.
+Tunggu proses deteksi selesai.
+Perhatikan hasil deteksi berupa bounding box, nama kelas, dan confidence score.
 
-models/best(1).onnx
+Catatan: Penggunaan kamera langsung hanya dapat dilakukan apabila fitur tersebut tersedia pada aplikasi dan browser memberikan izin akses kamera.
 
-Pastikan nama file dan lokasi model sesuai dengan pengaturan pada "app.js" dan input model di "index.html".
+Batasan Proyek
+Sistem hanya memiliki dua kategori deteksi, yaitu tempat sampah kosong dan penuh.
+Hasil deteksi bergantung pada kualitas gambar dan dataset yang digunakan.
+Kondisi pencahayaan, sudut pengambilan gambar, dan objek yang menutupi tempat sampah dapat memengaruhi hasil deteksi.
+Nilai confidence bukan merupakan nilai akurasi keseluruhan model.
+Hasil deteksi masih dapat mengalami kesalahan sehingga perlu dilakukan pemeriksaan kembali.
+Pengembangan Selanjutnya
+Menambah variasi gambar pada dataset.
+Meningkatkan kualitas anotasi dan pelatihan model.
+Mengembangkan fitur deteksi secara langsung melalui kamera.
+Meningkatkan tampilan dan fungsi website.
+Menguji model menggunakan lebih banyak kondisi tempat sampah yang berbeda.
 
----
+<div align="center">
 
-Dataset dan Pelatihan Model
+Dikembangkan sebagai proyek pembelajaran Artificial Intelligence dan Computer Vision.
 
-Dataset proyek ini terdiri dari dua kelas:
+🇬🇧 Read in English · Kembali ke atas
 
-Kelas| Keterangan
-Kosong| Gambar tempat sampah dalam kondisi kosong
-Penuh| Gambar tempat sampah dalam kondisi penuh
-
-Pengelolaan dataset dilakukan menggunakan Roboflow. Setiap gambar diberi anotasi atau bounding box sesuai objek dan kelasnya.
-
-Pengaturan dataset yang digunakan:
-
-Pengaturan| Keterangan
-Platform dataset| Roboflow
-Jumlah kelas| 2
-Preprocessing| Auto-Orient dan Resize 512 × 512
-Pembagian dataset| 70% Training, 20% Validation, 10% Testing
-Augmentation| Tidak menggunakan augmentation
-
-Proses training dilakukan menggunakan Google Colab dengan model YOLO26 Medium (YOLO26m).
-
-Pengaturan training yang digunakan:
-
-Pengaturan| Nilai
-Model| YOLO26m
-Epoch| 25
-Image Size| 640
-Platform| Google Colab
-Format ekspor| ONNX
-
-Setelah proses training selesai, model diekspor ke format ONNX dengan nama "best(1).onnx" untuk digunakan pada website.
-
----
-
-Cara Penggunaan
-
-1. Buka website proyek. Akses website melalui browser menggunakan alamat GitHub Pages jika sudah di-deploy.
-2. Muat model AI. Pastikan model "best(1).onnx" berhasil dimuat melalui bagian pemuatan model.
-3. Pilih metode pengujian. Gunakan kamera atau unggah gambar dari perangkat.
-4. Jalankan deteksi. Sistem akan memproses gambar dan mengenali kondisi tempat sampah.
-5. Lihat hasil deteksi. Hasil ditampilkan berupa bounding box, nama kelas, dan confidence score.
-6. Atur confidence threshold. Jika diperlukan, sesuaikan nilai ambang kepercayaan untuk mengatur hasil yang ditampilkan.
-
-Arti Hasil Deteksi
-
-Hasil| Keterangan
-Kosong| Model mendeteksi tempat sampah dalam kondisi kosong
-Penuh| Model mendeteksi tempat sampah dalam kondisi penuh
-Tidak terdeteksi| Model tidak menemukan objek yang memenuhi kriteria deteksi
-
-Tips pengujian: gunakan gambar dengan pencahayaan cukup, objek terlihat jelas, dan posisi tempat sampah tidak terlalu tertutup agar hasil deteksi lebih mudah dikenali.
-
----
-
-Evaluasi Model AI
-
-Evaluasi dilakukan untuk mengetahui kemampuan model dalam mendeteksi objek pada dataset pengujian.
-
-Beberapa metrik yang digunakan dalam evaluasi object detection adalah:
-
-Metrik| Keterangan
-Precision| Mengukur ketepatan prediksi positif model
-Recall| Mengukur kemampuan model menemukan objek yang sebenarnya ada
-mAP50| Mengukur rata-rata ketepatan deteksi pada IoU 50%
-mAP50-95| Mengukur rata-rata ketepatan deteksi pada rentang IoU 50% hingga 95%
-
-Nilai evaluasi diambil dari hasil training atau evaluasi model yang digunakan pada proyek ini.
-
-Catatan: masukkan nilai Precision, Recall, mAP50, dan mAP50-95 berdasarkan hasil evaluasi model yang sebenarnya. Jangan mengisi nilai perkiraan.
-
----
-
-Batasan Sistem
-
-* Hasil deteksi bergantung pada kualitas dataset dan proses pelatihan model.
-* Sistem hanya mengenali dua kategori, yaitu tempat sampah kosong dan penuh.
-* Hasil deteksi dapat dipengaruhi oleh pencahayaan, sudut pengambilan gambar, jarak, dan kondisi objek.
-* Objek yang tertutup atau tidak terlihat jelas dapat memengaruhi hasil prediksi.
-* Sistem menggunakan gambar dan kamera sebagai input pengujian. Pengolahan video atau CCTV secara langsung belum menjadi fitur utama proyek.
-* Hasil deteksi merupakan bantuan berbasis AI dan tetap perlu diperiksa kembali oleh pengguna.
-
----
-
-Deployment ke GitHub Pages
-
-Proyek dapat dipublikasikan menggunakan GitHub Pages.
-
-Langkah-langkah umum:
-
-1. Pastikan seluruh file proyek sudah tersimpan di repository GitHub.
-2. Pastikan file model "models/best(1).onnx" sudah tersedia di repository.
-3. Pastikan konfigurasi model pada "app.js" dan "index.html" menggunakan nama file yang benar.
-4. Buka menu Settings → Pages pada repository.
-5. Atur sumber deployment sesuai workflow GitHub Actions yang tersedia.
-6. Periksa tab Actions untuk memastikan proses deployment berhasil.
-7. Buka alamat website yang ditampilkan pada pengaturan Pages setelah deployment selesai.
-
----
-
-Catatan Browser dan Privasi
-
-* Gunakan browser modern yang mendukung JavaScript Modules.
-* Akses kamera membutuhkan izin pengguna dan alamat HTTPS atau localhost.
-* WebGPU bergantung pada dukungan browser, perangkat, dan driver.
-* Jika WebGPU tidak tersedia, inferensi dapat menggunakan jalur WASM/CPU sesuai dukungan library.
-* Performa deteksi dapat berbeda bergantung pada perangkat dan ukuran model.
-* Gambar yang diproses oleh inferensi browser tidak perlu dikirim ke server inferensi khusus. Browser tetap perlu mengunduh model dan library yang dibutuhkan.
-
----
-
-Lisensi dan Referensi
-
-Proyek ini menggunakan teknologi dan library dari ekosistem Ultralytics YOLO serta ONNX.
-
-Referensi:
-
-- "Ultralytics YOLO26" (https://docs.ultralytics.com/models/yolo26/)
-- "Roboflow" (https://roboflow.com/)
-- "Google Colab" (https://colab.research.google.com/)
-- "ONNX" (https://onnx.ai/)
-- "Ultralytics Browser Inference" (https://github.com/ultralytics/inference/tree/main/web)
-- "GitHub Pages" (https://pages.github.com/)
-
-Perhatikan ketentuan lisensi masing-masing teknologi dan komponen pihak ketiga yang digunakan.
-
----
+</div>
 
 <a id="english"></a>
 
 🇬🇧 English
 
----
+🇮🇩 Baca dalam Bahasa Indonesia · Back to top
 
 What is the Trash Bin Condition Detection System?
 
-The Trash Bin Condition Detection System is a project based on Artificial Intelligence (AI) and Computer Vision, developed to detect trash bin conditions using the YOLO26 algorithm.
+The Trash Bin Condition Detection System is a project based on Artificial Intelligence (AI) and Computer Vision, developed to recognize trash bin conditions using the YOLO26 algorithm.
 
-The project aims to identify two trash bin categories: empty and full. The system uses object detection technology to recognize trash bins in images or through a camera.
+The system is designed to detect two trash bin conditions: empty and full. Using object detection technology, the system identifies objects in an image and displays the detection results through bounding boxes, class labels, and confidence scores.
 
-The AI model is trained using a dataset collected and annotated with Roboflow. Model training is performed using Google Colab, and the trained model is exported to ONNX format for website integration.
+This project demonstrates the application of artificial intelligence technology to automatically recognize trash bin conditions.
 
-Inference runs directly in the user's browser without requiring a dedicated inference server.
-
----
-
+Project Objectives
+Develop a trash bin condition detection system using YOLO26.
+Recognize two object categories: empty and full trash bins.
+Apply dataset preparation, annotation, and AI model training.
+Implement the trained model into a browser-based website.
 Key Features
+Feature	Description
+Automatic object detection	Recognizes empty and full trash bins
+Image testing	Selects an image from the device for detection
+Bounding boxes	Displays boxes around detected objects
+Class labels	Shows the detected class name
+Confidence score	Displays the confidence value of each prediction
+ONNX model	Uses the trained model exported to ONNX format
+Responsive interface	Supports computer and mobile screens
+Browser inference	Runs detection directly in the browser
+Detection Classes
 
-* Trash Bin Condition Detection: Recognizes empty and full trash bins.
-* ONNX Model Loading: Loads the AI model using "best(1).onnx".
-* Camera Testing: Runs detection using a supported webcam or device camera.
-* Image Testing: Uploads an image from the device for detection.
-* Detection Boxes: Displays bounding boxes around detected objects.
-* Class Labels: Shows the detected class, either empty or full.
-* Confidence Score: Displays the model's confidence for each detection.
-* Confidence Threshold: Adjusts the minimum confidence required to display detections.
-* Detection Panel: Displays information about detected objects.
-* Performance Indicators: Shows inference time and FPS according to the application and device capabilities.
-* Responsive Interface: Adapts to desktop and mobile screens.
+The system uses two main classes:
 
----
-
+Class	Description
+kosong	An empty trash bin or a bin that has not been filled with waste
+penuh	A full trash bin or a bin containing a large amount of waste
 Technologies Used
+Technology	Role in the project
+YOLO26	Object detection algorithm for recognizing trash bin conditions
+Roboflow	Dataset management, annotation, preprocessing, and splitting
+Google Colab	Model training and evaluation
+Python	Programming language used for model training
+ONNX	Model format used by the browser application
+HTML	Website structure
+CSS	Website styling and layout
+JavaScript	Browser interaction and detection logic
+GitHub Pages	Online website hosting
+Dataset and Annotation
 
-Technology| Role in the project
-"Ultralytics YOLO26" (https://docs.ultralytics.com/models/yolo26/)| Object detection model for recognizing trash bin conditions
-"Roboflow" (https://roboflow.com/)| Dataset management, annotation, and image preprocessing
-"Google Colab" (https://colab.research.google.com/)| Environment for model training
-"ONNX" (https://onnx.ai/)| Model format used by the browser
-""@ultralytics/yolo"" (https://github.com/ultralytics/inference/tree/main/web)| Browser library for loading the model and running inference
-WebGPU| Hardware acceleration when supported by the browser and device
-WebAssembly (WASM) / CPU| Alternative inference execution path
-HTML, CSS, JavaScript| Website structure, styling, and interaction
-GitHub Pages + GitHub Actions| Website hosting and deployment
+The dataset is used to train the model to recognize trash bin conditions.
 
----
+It consists of two classes: kosong and penuh. Images are annotated to provide bounding boxes and labels for the objects that the model needs to recognize.
+
+Dataset management is performed using Roboflow.
+
+Dataset preparation steps
+Image collection: Collecting images of empty and full trash bins.
+Annotation: Adding bounding boxes and object labels.
+Preprocessing: Applying Auto-Orient and resizing images to 512 × 512 pixels.
+Dataset splitting: Dividing the dataset into training, validation, and testing sets.
+Dataset split
+Dataset	Percentage	Purpose
+Training	70%	Used to train the model
+Validation	20%	Used to monitor the model's learning process
+Testing	10%	Used to evaluate the trained model
+Model Training
+
+Model training is performed using Google Colab with YOLO26 Medium.
+
+Training configuration
+Parameter	Value
+Model weights	yolo26m.pt
+Epochs	25
+Batch size	32
+Image size	640 × 640
+Project name	trash-detection
+Training output	best.pt
+Export format	ONNX
+Website model filename	best(1).onnx
+
+After training, the best model is saved and exported to ONNX format so it can be used in the website.
+
+AI Model Evaluation
+
+The model is evaluated using several performance metrics: Precision, Recall, mAP50, and mAP50-95.
+
+Overall evaluation results
+Metric	Result
+Precision	0.928
+Recall	0.903
+mAP50	0.946
+mAP50-95	0.681
+Evaluation results by class
+Class	Images	Instances	Precision	Recall	mAP50	mAP50-95
+Kosong	71	97	0.921	0.856	0.921	0.686
+Penuh	88	101	0.922	0.950	0.972	0.680
+Evaluation metric descriptions
+Metric	Description
+Precision	Measures how many predicted objects are correctly identified
+Recall	Measures the model's ability to find actual objects
+mAP50	Measures mean average precision at an IoU threshold of 50%
+mAP50-95	Measures mean average precision across IoU thresholds from 50% to 95%
+
+The evaluation results show that the model can recognize both classes, with different performance values for each metric. These values are obtained from the model evaluation dataset.
+
+Website Implementation
+
+The trained model is integrated into a website using HTML, CSS, and JavaScript.
+
+The ONNX model is stored in the models/ directory and loaded through the application configuration.
+
+Model location:
+
+text
+models/best(1).onnx
+
+
+The website is used to test the model's detection results using images selected by the user.
 
 Project Structure
-
+text
 .
 ├── .github/
 │   └── workflows/
 │       └── pages.yml       # GitHub Pages deployment workflow
 ├── models/
-│   └── best(1).onnx        # Trained YOLO26 model
+│   └── best(1).onnx        # YOLO26 trained model
 ├── app.js                  # Model loading and detection logic
-├── index.html              # Website page structure
-├── style.css               # Website styling and design
-├── LICENSE                 # Project license
+├── index.html              # Website structure
+├── style.css               # Website styling
 └── README.md               # Project documentation
 
-The ONNX model used by the website is located at:
+How to Use the Website
+Open the website in a browser once it has been published.
+Wait until the ONNX model has finished loading.
+Select a trash bin image from your device.
+Wait for the detection process to finish.
+Review the bounding boxes, class labels, and confidence scores.
 
-models/best(1).onnx
+Note: Live camera detection is only available if the feature is implemented in the application and the browser grants camera permission.
 
-Make sure the model filename and location match the configuration in "app.js" and the model input in "index.html".
+Project Limitations
+The system only supports two detection categories: empty and full trash bins.
+Detection results depend on image quality and the dataset used.
+Lighting conditions, camera angles, and objects covering the trash bin may affect detection results.
+Confidence scores do not represent the overall model accuracy.
+Detection results may contain errors and should be checked when necessary.
+Future Development
+Add more image variations to the dataset.
+Improve annotation quality and model training.
+Develop live camera detection.
+Improve the website interface and functionality.
+Test the model under more diverse trash bin conditions.
 
----
+<div align="center">
 
-Dataset and Model Training
+Developed as an Artificial Intelligence and Computer Vision learning project.
 
-The project dataset consists of two classes:
-
-Class| Description
-Empty| Images of empty trash bins
-Full| Images of full trash bins
-
-The dataset is managed using Roboflow. Each image is annotated with bounding boxes according to its object and class.
-
-Dataset configuration:
-
-Setting| Description
-Dataset platform| Roboflow
-Number of classes| 2
-Preprocessing| Auto-Orient and Resize 512 × 512
-Dataset split| 70% Training, 20% Validation, 10% Testing
-Augmentation| No augmentation
-
-Model training is performed using Google Colab with YOLO26 Medium (YOLO26m).
-
-Training configuration:
-
-Setting| Value
-Model| YOLO26m
-Epochs| 25
-Image Size| 640
-Platform| Google Colab
-Export format| ONNX
-
-After training, the model is exported to ONNX format with the filename "best(1).onnx" for website integration.
-
----
-
-How to Use
-
-1. Open the project website. Access the website through a browser using its GitHub Pages address if it has been deployed.
-2. Load the AI model. Make sure "best(1).onnx" is loaded successfully through the model-loading section.
-3. Choose a testing method. Use the camera or upload an image from your device.
-4. Run detection. The system processes the image and identifies the trash bin condition.
-5. View the detection results. Results are displayed through bounding boxes, class labels, and confidence scores.
-6. Adjust the confidence threshold. If necessary, change the confidence threshold to control which detections are displayed.
-
-Detection Results
-
-Result| Description
-Empty| The model detects an empty trash bin
-Full| The model detects a full trash bin
-Not detected| The model does not find an object that meets the detection criteria
-
-Testing tips: use images with sufficient lighting, clearly visible objects, and minimal obstruction to help the model recognize the trash bin.
-
----
-
-AI Model Evaluation
-
-Model evaluation is performed to understand the model's ability to detect objects in the testing dataset.
-
-The following object detection metrics are used:
-
-Metric| Description
-Precision| Measures the correctness of positive predictions
-Recall| Measures the model's ability to find actual objects
-mAP50| Measures mean average precision at IoU 50%
-mAP50-95| Measures mean average precision across IoU thresholds from 50% to 95%
-
-Evaluation values should be taken from the actual training or evaluation results of the model used in this project.
-
-Note: enter the actual Precision, Recall, mAP50, and mAP50-95 values from the model evaluation. Do not use estimated values.
-
----
-
-System Limitations
-
-* Detection results depend on dataset quality and model training.
-* The system only recognizes two categories: empty and full trash bins.
-* Detection may be affected by lighting, camera angle, distance, and object conditions.
-* Obstructed or unclear objects may affect prediction results.
-* The system uses images and camera input for testing. Direct video or CCTV processing is not a main project feature.
-* AI detection results are intended as assistance and should still be reviewed by the user.
-
----
-
-Deployment to GitHub Pages
-
-The project can be published using GitHub Pages.
-
-General steps:
-
-1. Make sure all project files are saved in the GitHub repository.
-2. Make sure "models/best(1).onnx" is available in the repository.
-3. Check that the model configuration in "app.js" and "index.html" uses the correct filename.
-4. Open Settings → Pages in the repository.
-5. Configure the deployment source according to the available GitHub Actions workflow.
-6. Check the Actions tab to confirm that deployment succeeds.
-7. Open the website address displayed in Pages settings after deployment.
-
----
-
-Browser Support and Privacy
-
-* Use a modern browser with JavaScript Modules enabled.
-* Camera access requires user permission and an HTTPS or localhost address.
-* WebGPU availability depends on browser, device, and driver support.
-* If WebGPU is unavailable, inference may use the WASM/CPU path supported by the library.
-* Detection performance may vary depending on the device and model size.
-* Images processed through browser inference do not need to be sent to a dedicated inference server. The browser still needs to download the required model and libraries.
-
----
-
-License and References
-
-This project uses technologies and libraries from the Ultralytics YOLO and ONNX ecosystems.
-
-References:
-
-- "Ultralytics YOLO26" (https://docs.ultralytics.com/models/yolo26/)
-- "Roboflow" (https://roboflow.com/)
-- "Google Colab" (https://colab.research.google.com/)
-- "ONNX" (https://onnx.ai/)
-- "Ultralytics Browser Inference" (https://github.com/ultralytics/inference/tree/main/web)
-- "GitHub Pages" (https://pages.github.com/)
-
-Please review the licensing terms of each technology and third-party component used in this project.
-
----
-
-<div align="center">Developed for learning and experimenting with Artificial Intelligence and Computer Vision.
+🇮🇩 Bahasa Indonesia · Back to top
 
 </div>
