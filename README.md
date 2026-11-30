@@ -6,11 +6,11 @@ dalam dua kategori, yaitu kosong dan penuh.**
 **Teknologi utama:** Artificial Intelligence (AI) · Computer Vision ·
 Object Detection · YOLO26 · ONNX
 
-[🇮🇩 Bahasa Indonesia | 🇬🇧 English](#bahasa-indonesia) \| [🇬🇧 English](#english)
+[Bahasa Indonesia](#bahasa-indonesia) \| [English](#english)
 
 ------------------------------------------------------------------------
 
-# 🇮🇩 Bahasa Indonesia
+# Bahasa Indonesia
 
 ## Apa itu proyek ini?
 
@@ -208,7 +208,7 @@ Hasil deteksi ditampilkan dalam bentuk:
 
 ------------------------------------------------------------------------
 
-# 🇬🇧 English
+# English
 
 ## What is this project?
 
