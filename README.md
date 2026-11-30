@@ -183,7 +183,7 @@ Hasil deteksi ditampilkan dalam bentuk:
     muncul.
 6.  Bandingkan hasil prediksi dengan kondisi tempat sampah pada gambar.
 
-**Website:** `[Masukkan URL GitHub Pages proyek di sini]`
+**Website:** https://ananthanindiya-debug.github.io/trash-detection-yolo26/
 
 ## Batasan proyek
 
