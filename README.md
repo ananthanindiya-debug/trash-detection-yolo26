@@ -364,7 +364,7 @@ Detection results include bounding boxes, predicted class names
 6.  Compare the prediction with the actual condition of the trash bin in
     the image.
 
-**Website:** `[Add your GitHub Pages project URL here]`
+**Website:** https://ananthanindiya-debug.github.io/trash-detection-yolo26/
 
 ## Project limitations
 
